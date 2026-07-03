@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BistroControl Premium Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+        /* Glassmorphic Effect for Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(10px); /* Apple Safari ke liye */
+    backdrop-filter: blur(10px);         /* Chrome, Edge aur Firefox ke liye */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800">
+
+    <div class="h-1.5 w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500"></div>
+
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200/50 px-6 py-4 shadow-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🍽️</span>
+                <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                    BistroControl Studio
+                </h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                <span class="text-xs font-semibold text-gray-500 tracking-wide uppercase">Live Engine Server</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="space-y-8">
+            <div class="glass-card p-6 rounded-2xl shadow-sm">
+                <div class="flex justify-between items-center mb-5">
+                    <h2 class="text-md font-bold text-gray-700 tracking-wide uppercase">📋 Digital Menu</h2>
+                    <span class="text-xs bg-indigo-50 text-indigo-600 font-medium px-2.5 py-1 rounded-md">Live Sync</span>
+                </div>
+                <div id="menu-list" class="space-y-4 max-h-64 overflow-y-auto pr-1">
+                    <p class="text-gray-400 text-sm animate-pulse">Fetching culinary list...</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl shadow-sm">
+                <div class="flex justify-between items-center mb-5">
+                    <h2 class="text-md font-bold text-gray-700 tracking-wide uppercase">📦 Central Inventory</h2>
+                    <span class="text-xs bg-amber-50 text-amber-600 font-medium px-2.5 py-1 rounded-md">Auto Deduct</span>
+                </div>
+                <div id="inventory-list" class="space-y-3 max-h-52 overflow-y-auto pr-1">
+                    <p class="text-gray-400 text-sm animate-pulse">Evaluating stocks...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-8 lg:col-span-2">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card p-6 rounded-2xl shadow-sm border-t-4 border-indigo-500">
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">🪑 Table Reservation</h3>
+                    <p class="text-xs text-gray-400 mb-5">Block client tables instantly</p>
+                    
+                    <form id="reservation-form" class="space-y-4">
+                        <div>
+                            <label for="cust-name" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Guest Name</label>
+                            <input type="text" id="cust-name" name="cust-name" placeholder="Rajat Meshram" required class="w-full mt-1.5 p-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none transition">
+                        </div>
+                        <div>
+                            <label for="table-num" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Table Number (1-3)</label>
+                            <input type="number" id="table-num" name="table-num" min="1" max="3" placeholder="e.g. 2" required class="w-full mt-1.5 p-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none transition">
+                        </div>
+                        <div>
+                            <label for="res-time" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Time Slot</label>
+                            <input type="text" id="res-time" name="res-time" placeholder="e.g. 07:30 PM" required class="w-full mt-1.5 p-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none transition">
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold py-3 rounded-xl shadow-sm hover:shadow-indigo-200 transition duration-200 transform active:scale-95">
+                            Confirm Secure Booking
+                        </button>
+                    </form>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl shadow-sm border-t-4 border-emerald-500">
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">🛍️ KOT Engine</h3>
+                    <p class="text-xs text-gray-400 mb-5">Transmit live food orders to kitchen</p>
+                    
+                    <form id="order-form" class="space-y-4">
+                        <div>
+                            <label for="order-table" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Source Table</label>
+                            <input type="number" id="order-table" name="order-table" min="1" max="3" placeholder="Table No." required class="w-full mt-1.5 p-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-400 focus:border-transparent outline-none transition">
+                        </div>
+                        <div>
+                            <label for="order-dish" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Select Hot Cuisine</label>
+                            <select id="order-dish" name="order-dish" title="Select Dish" class="w-full mt-1.5 p-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-400 focus:border-transparent outline-none cursor-pointer transition">
+                                <option value="Paneer Tikka">Paneer Tikka (₹250)</option>
+                                <option value="Chicken Biryani">Chicken Biryani (₹350)</option>
+                                <option value="Cold Coffee">Cold Coffee (₹120)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="order-qty" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Servings Count</label>
+                            <input type="number" id="order-qty" name="order-qty" min="1" value="1" required class="w-full mt-1.5 p-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-400 focus:border-transparent outline-none transition">
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-semibold py-3 rounded-xl shadow-sm hover:shadow-emerald-200 transition duration-200 transform active:scale-95">
+                            Route Order to Kitchen
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 shadow-2xl p-5 rounded-2xl font-mono text-xs text-slate-300">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+                    <span class="text-indigo-400 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span> 
+                        CONSOLE FEEDBACK LOGS
+                    </span>
+                    <span class="text-slate-600 text-[10px]">v1.0.0</span>
+                </div>
+                <div id="system-logs" class="h-28 overflow-y-auto space-y-2 pr-1">
+                    <div class="text-slate-500">> System pipeline connected seamlessly. Core engines calibrated.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-3 px-5 py-3 rounded-xl shadow-xl font-medium text-sm text-white"></div>
+
+    <script>
+        // Premium Flash Toast Popups
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            
+            if (isError) {
+                toast.className = toast.className.replace(/bg-\w+-\d+/g, '') + ' bg-red-600';
+            } else {
+                toast.className = toast.className.replace(/bg-\w+-\d+/g, '') + ' bg-gray-900';
+            }
+            
+            // Trigger animation slide up and fade in
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        function logAction(message, isError = false) {
+            const logs = document.getElementById('system-logs');
+            const colorClass = isError ? 'text-rose-400' : 'text-emerald-400';
+            const timestamp = new Date().toLocaleTimeString();
+            logs.innerHTML += `<div class="${colorClass}"><span class="text-slate-600">[${timestamp}]</span> > ${message}</div>`;
+            logs.scrollTop = logs.scrollHeight;
+            showToast(message, isError);
+        }
+
+        // Fetch Live Server Database Matrices
+        async function loadDashboardData() {
+            try {
+                // Menu REST Call
+                const menuRes = await fetch('/api/menu');
+                const menu = await menuRes.json();
+                const menuList = document.getElementById('menu-list');
+                menuList.innerHTML = menu.map(item => `
+                    <div class="flex justify-between items-center group bg-gray-50/50 hover:bg-indigo-50/40 p-2.5 rounded-xl transition duration-150 border border-transparent hover:border-indigo-100">
+                        <div>
+                            <p class="font-semibold text-sm text-gray-800">${item.name}</p>
+                            <span class="text-[10px] uppercase tracking-wider font-bold text-gray-400">${item.category}</span>
+                        </div>
+                        <span class="text-sm font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">₹${item.price}</span>
+                    </div>
+                `).join('');
+
+                // Inventory REST Call
+                const invRes = await fetch('/api/inventory');
+                const inventory = await invRes.json();
+                const invList = document.getElementById('inventory-list');
+                invList.innerHTML = inventory.map(item => {
+                    const isLow = item.quantity <= 2;
+                    return `
+                    <div class="flex justify-between items-center bg-white border border-gray-100 p-3 rounded-xl shadow-xs">
+                        <span class="text-sm font-semibold text-gray-700">${item.item_name}</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${isLow ? 'bg-rose-50 text-rose-600 border border-rose-100' : 'bg-emerald-50 text-emerald-600 border border-emerald-100'}">
+                            ${item.quantity} units left
+                        </span>
+                    </div>
+                `}).join('');
+            } catch (err) {
+                logAction("System communication exception during dashboard sync", true);
+            }
+        }
+
+        // Action Trigger for Table Reservation Form Submission
+        document.getElementById('reservation-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                customer_name: document.getElementById('cust-name').value,
+                table_number: parseInt(document.getElementById('table-num').value),
+                reservation_time: document.getElementById('res-time').value
+            };
+            const res = await fetch('/api/reservations', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (res.ok) {
+                logAction(result.message);
+                document.getElementById('reservation-form').reset();
+            } else {
+                logAction(result.error, true);
+            }
+        });
+
+        // Action Trigger for Food Order Form Submission
+        document.getElementById('order-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                table_number: parseInt(document.getElementById('order-table').value),
+                dish_name: document.getElementById('order-dish').value,
+                quantity: parseInt(document.getElementById('order-qty').value)
+            };
+            const res = await fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (res.ok) {
+                logAction(result.message);
+                loadDashboardData(); // Real-time data update triggers stock depletion visually
+            } else {
+                logAction(result.error, true);
+            }
+        });
+
+        // Initialize Core Component Data Loads
+        loadDashboardData();
+    </script>
+</body>
+</html>
